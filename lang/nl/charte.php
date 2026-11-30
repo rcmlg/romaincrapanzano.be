@@ -88,10 +88,10 @@ return [
 
     'protection' => [
         'titre' => 'Bescherming en gebruik',
-        'mention' => '© :annee Crapanzano Martin. Alle rechten voorbehouden.',
+        'mention' => "Logo's van Crapanzano Martin. Gebruik onder voorwaarden.",
         'paragraphes' => [
-            "De logo's en de originele elementen van de huisstijl van Crapanzano Martin zijn niet rechtenvrij. Ze zijn beschermd binnen de grenzen van de wet, onder meer door het auteursrecht.",
-            'Crapanzano Martin is nog geen vennootschap. De rechten behoren toe aan de houder ervan, een natuurlijke persoon. Een bestand downloaden geeft geen eigendomsrecht: alleen het hieronder vermelde gebruik is toegestaan.',
+            "Deze logo's dienen om Crapanzano Martin te herkennen. Dat je ze kunt downloaden, betekent niet dat ze onder een vrije licentie vallen. Alle huidige of toekomstige rechten die de wet erkent, blijven voorbehouden.",
+            "Crapanzano Martin is nog geen vennootschap: achter het project staat een natuurlijke persoon. Een bestand downloaden geeft geen rechten op de logo's. Hieronder staat welk gebruik zonder aanvraag mogelijk is.",
         ],
         'autorise_titre' => 'Toegestaan zonder toestemming te vragen',
         'autorise' => [

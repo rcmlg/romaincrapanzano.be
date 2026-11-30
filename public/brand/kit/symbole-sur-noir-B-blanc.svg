@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
-<metadata><rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:dc="http://purl.org/dc/elements/1.1/"><rdf:Description rdf:about=""><dc:publisher>Crapanzano Martin</dc:publisher><dc:rights>© Crapanzano Martin. Tous droits réservés. All rights reserved.</dc:rights><dc:source>https://romaincrapanzano.be/fr/charte-graphique</dc:source></rdf:Description></rdf:RDF></metadata><rect x="0" y="0" width="512" height="512" fill="#141414"/>
+<metadata><rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:dc="http://purl.org/dc/elements/1.1/"><rdf:Description rdf:about=""><dc:publisher>Crapanzano Martin</dc:publisher><dc:rights>Logos Crapanzano Martin. Utilisation soumise à conditions. Conditions of use apply: https://romaincrapanzano.be/fr/charte-graphique</dc:rights><dc:source>https://romaincrapanzano.be/fr/charte-graphique</dc:source></rdf:Description></rdf:RDF></metadata><rect x="0" y="0" width="512" height="512" fill="#141414"/>
 <defs>
   <clipPath id="disc-e"><circle cx="256" cy="256" r="200"/></clipPath>
   <mask id="cut-e" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512">

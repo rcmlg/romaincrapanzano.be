@@ -88,10 +88,10 @@ return [
 
     'protection' => [
         'titre' => 'Schutz und Nutzung',
-        'mention' => '© :annee Crapanzano Martin. Alle Rechte vorbehalten.',
+        'mention' => 'Logos von Crapanzano Martin. Nutzung nur unter Bedingungen.',
         'paragraphes' => [
-            'Die Logos und die originalen Elemente des Erscheinungsbilds von Crapanzano Martin sind nicht frei von Rechten. Sie sind im Rahmen der gesetzlichen Bestimmungen geschützt, insbesondere durch das Urheberrecht.',
-            'Crapanzano Martin ist noch keine Gesellschaft. Die Rechte liegen bei ihrem Inhaber, einer natürlichen Person. Das Herunterladen einer Datei gibt kein Eigentumsrecht: Erlaubt sind nur die unten genannten Nutzungen.',
+            'Diese Logos dienen dazu, Crapanzano Martin zu erkennen. Dass sie heruntergeladen werden können, bedeutet keine freie Lizenz. Alle gesetzlich anerkannten gegenwärtigen oder künftigen Rechte bleiben vorbehalten.',
+            'Crapanzano Martin ist noch keine Gesellschaft: Hinter dem Projekt steht eine natürliche Person. Das Herunterladen einer Datei gibt keine Rechte an den Logos. Welche Nutzungen ohne Anfrage möglich sind, steht unten.',
         ],
         'autorise_titre' => 'Ohne Anfrage erlaubt',
         'autorise' => [

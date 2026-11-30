@@ -88,10 +88,10 @@ return [
 
     'protection' => [
         'titre' => 'Protection et utilisation',
-        'mention' => '© :annee Crapanzano Martin. Tous droits réservés.',
+        'mention' => 'Logos Crapanzano Martin. Utilisation soumise à conditions.',
         'paragraphes' => [
-            "Les logos et les éléments originaux de l'identité visuelle Crapanzano Martin ne sont pas libres de droits. Ils sont protégés dans les limites prévues par la loi, notamment par le droit d'auteur.",
-            "Crapanzano Martin n'est pas encore une société. Les droits reviennent à leur titulaire, une personne physique. Télécharger un fichier ne donne aucun droit de propriété : seules les utilisations prévues ci-dessous sont autorisées.",
+            'Ces logos servent à identifier Crapanzano Martin. Les rendre téléchargeables ne revient pas à les offrir sous licence libre. Les droits reconnus par la loi, actuels ou futurs, sont réservés.',
+            "Crapanzano Martin n'est pas encore une société : le projet est porté par une personne physique. Télécharger un fichier ne donne aucun droit sur les logos. Les utilisations possibles sans demande sont indiquées ci-dessous.",
         ],
         'autorise_titre' => 'Autorisé sans demander',
         'autorise' => [

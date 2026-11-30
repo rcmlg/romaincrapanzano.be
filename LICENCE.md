@@ -2,7 +2,7 @@
 
 ## Logos, identité visuelle et contenus
 
-© 2026 Crapanzano Martin. Tous droits réservés.
+Les droits reconnus par la loi, actuels ou futurs, sont réservés. Aucune licence libre n'est accordée.
 
 Aucune licence de ce dépôt, et en particulier la licence MIT citée plus bas, ne s'applique :
 
@@ -16,7 +16,7 @@ d'utilisation de GitHub.
 
 ## Code
 
-Le code propre à ce projet est publié sans licence de réutilisation : tous droits réservés.
+Le code propre à ce projet est publié sans licence de réutilisation. Les droits reconnus par la loi sont réservés.
 
 Les éléments tiers gardent leur propre licence, notamment :
 
@@ -26,6 +26,6 @@ Les éléments tiers gardent leur propre licence, notamment :
 
 ## In English
 
-The Crapanzano Martin logos, visual identity and content are all rights reserved. They are not covered by the MIT
+Any rights recognised by law in the Crapanzano Martin logos, visual identity and content are reserved. They are not covered by the MIT
 licence or any other licence in this repository. Third-party components keep their own licences. See the
 [brand guidelines](https://romaincrapanzano.be/en/brand).

@@ -19,7 +19,6 @@ const props = defineProps<{
 const { asset, jauge, contacts } = useSite();
 
 const c = computed(() => props.textes);
-const annee = new Date().getFullYear();
 
 const sections = computed(() => [
     { id: 'logo', libelle: c.value.logo.titre },
@@ -403,12 +402,7 @@ onUnmounted(() => clearTimeout(minuterie));
                         {{ c.protection.titre }}
                     </h2>
                     <p class="mt-6 border-l-4 border-jaune pl-4 font-semibold">
-                        {{
-                            c.protection.mention.replace(
-                                ':annee',
-                                String(annee),
-                            )
-                        }}
+                        {{ c.protection.mention }}
                     </p>
                 </div>
                 <div class="space-y-5 text-lg leading-relaxed">
@@ -486,7 +480,7 @@ onUnmounted(() => clearTimeout(minuterie));
                     class="inline-flex h-12 shrink-0 items-center gap-2 bg-jaune px-6 text-sm font-semibold text-ink"
                 >
                     {{ contacts[0].libelle }}
-                    <ArrowUpRight class="size-4" aria-hidden="true" />
+                    <ArrowUpRight class="size-4 shrink-0" aria-hidden="true" />
                 </a>
             </div>
         </div>

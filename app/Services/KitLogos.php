@@ -46,7 +46,7 @@ class KitLogos
 
     public function mention(): string
     {
-        return '© '.config('charte.titulaire').'. Tous droits réservés. All rights reserved.';
+        return 'Logos '.config('charte.titulaire').'. Utilisation soumise à conditions. Conditions of use apply: '.config('charte.page');
     }
 
     protected function marquerSvg(string $svg): string
@@ -67,7 +67,7 @@ class KitLogos
         $finEntete = 33;
 
         return substr($png, 0, $finEntete)
-            .$this->blocTexte('Copyright', $this->mention())
+            .$this->blocTexte('Disclaimer', $this->mention())
             .$this->blocTexte('Source', config('charte.page'))
             .substr($png, $finEntete);
     }

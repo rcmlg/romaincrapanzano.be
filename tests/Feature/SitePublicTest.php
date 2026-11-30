@@ -128,7 +128,7 @@ class SitePublicTest extends TestCase
             $nom = $logo['fichier'];
             $svg = file_get_contents("{$kit}/{$nom}.svg");
 
-            $this->assertStringContainsString('<dc:rights>©', $svg);
+            $this->assertStringContainsString('<dc:rights>Logos Crapanzano Martin.', $svg);
             $this->assertNotFalse(simplexml_load_string($svg));
             $this->assertSame(
                 file_get_contents(public_path("brand/{$nom}.svg")),
@@ -138,7 +138,7 @@ class SitePublicTest extends TestCase
             $png = file_get_contents("{$kit}/{$nom}.png");
             $original = file_get_contents(public_path("brand/{$nom}.png"));
 
-            $this->assertStringContainsString('© Crapanzano Martin', $png);
+            $this->assertStringContainsString('Logos Crapanzano Martin. Utilisation soumise à conditions.', $png);
             $this->assertStringEndsWith(substr($original, 33), $png);
             $this->assertNotFalse(imagecreatefromstring($png));
         }
