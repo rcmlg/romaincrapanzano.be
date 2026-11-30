@@ -68,7 +68,8 @@
             "Composer\\Config::disableProcessTimeout",
             "npm run check",
             "npm run types:check",
-            "@test"
+            "@lint:check",
+            "@php artisan test"
         ],
         "types:check": [
             "phpstan analyse"
