@@ -33,6 +33,13 @@ return [
         'string' => 'Le champ :attribute doit contenir au moins :min caractères.',
     ],
     'numeric' => 'Le champ :attribute doit être un nombre.',
+    'password' => [
+        'letters' => 'Le champ :attribute doit contenir au moins une lettre.',
+        'mixed' => 'Le champ :attribute doit contenir au moins une majuscule et une minuscule.',
+        'numbers' => 'Le champ :attribute doit contenir au moins un chiffre.',
+        'symbols' => 'Le champ :attribute doit contenir au moins un symbole.',
+        'uncompromised' => 'Ce mot de passe apparaît dans une fuite de données connue. Choisis-en un autre.',
+    ],
     'regex' => 'Le format du champ :attribute n\'est pas valide (minuscules, chiffres et tirets).',
     'required' => 'Le champ :attribute est obligatoire.',
     'required_without' => 'Le champ :attribute est obligatoire.',

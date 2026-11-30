@@ -15,6 +15,7 @@ use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Queue;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Validation\Rules\Password;
 use Inertia\Testing\AssertableInertia as Assert;
 use Spatie\Permission\Models\Permission;
 use Tests\TestCase;
@@ -264,24 +265,37 @@ class BackOfficeTest extends TestCase
 
     public function test_la_commande_cree_un_admin_avec_le_mot_de_passe_choisi(): void
     {
+        Password::defaults(fn () => Password::min(12)->mixedCase()->letters()->numbers()->symbols());
+        $valide = 'Un-mot-de-passe-long-1';
+
         $this->artisan('admin:creer')
-            ->expectsQuestion('Nom', 'Nouvel admin')
-            ->expectsQuestion('Adresse e-mail', 'nouvel-admin@example.com')
-            ->expectsQuestion('Mot de passe', 'Un-mot-de-passe-long-1')
-            ->expectsQuestion('Confirme le mot de passe', 'Un-mot-de-passe-long-1')
+            ->expectsQuestion('Nom', 'Nouvel admin ')
+            ->expectsQuestion('Adresse e-mail', 'adresse-incorrecte')
+            ->expectsQuestion('Adresse e-mail', "nouvel-admin\x1b@example.com ")
+            ->expectsQuestion('Mot de passe', 'MotDePasseSansSymbole1')
+            ->expectsOutputToContain('au moins un symbole')
+            ->expectsQuestion('Mot de passe', "{$valide}\x1b")
+            ->expectsOutputToContain('caractère invisible')
+            ->expectsQuestion('Mot de passe', $valide)
+            ->expectsQuestion('Confirme le mot de passe', 'Autre-chose-2')
+            ->expectsQuestion('Mot de passe', $valide)
+            ->expectsQuestion('Confirme le mot de passe', $valide)
             ->assertSuccessful();
 
         $admin = User::firstWhere('email', 'nouvel-admin@example.com');
 
+        $this->assertSame('Nouvel admin', $admin->name);
         $this->assertTrue($admin->hasRole('admin'));
-        $this->assertTrue(Hash::check('Un-mot-de-passe-long-1', $admin->password));
+        $this->assertNotSame($valide, $admin->getRawOriginal('password'));
+        $this->assertTrue(Hash::check($valide, $admin->password));
 
-        $this->artisan('admin:creer')
-            ->expectsQuestion('Nom', 'Double')
-            ->expectsQuestion('Adresse e-mail', 'nouvel-admin@example.com')
-            ->expectsQuestion('Mot de passe', 'Un-mot-de-passe-long-1')
-            ->expectsQuestion('Confirme le mot de passe', 'Autre-chose-2')
-            ->assertFailed();
+        $refus = $this->artisan('admin:creer')->expectsQuestion('Nom', 'Double');
+
+        foreach (range(1, 5) as $_) {
+            $refus->expectsQuestion('Adresse e-mail', 'nouvel-admin@example.com');
+        }
+
+        $refus->assertFailed()->run();
 
         $this->assertSame(1, User::where('email', 'nouvel-admin@example.com')->count());
     }
