@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Enums\Statut;
+use App\Http\Middleware\HandleInertiaRequests;
 use App\Models\Projet;
 use App\Models\User;
 use App\Support\Apercu;
@@ -142,6 +143,34 @@ class SitePublicTest extends TestCase
             $this->assertStringEndsWith(substr($original, 33), $png);
             $this->assertNotFalse(imagecreatefromstring($png));
         }
+    }
+
+    public function test_les_donnees_inertia_et_les_pages_privees_ne_sont_pas_enregistrees(): void
+    {
+        $this->assertStringNotContainsString('no-store', $this->get('/fr')->headers->get('Cache-Control'));
+
+        $version = app(HandleInertiaRequests::class)->version(request());
+        $entetes = ['X-Inertia' => 'true', 'X-Inertia-Version' => $version];
+
+        $this->get('/fr/holding', $entetes)
+            ->assertOk()
+            ->assertHeader('X-Inertia', 'true')
+            ->assertHeader('Cache-Control', 'no-store, private');
+
+        $this->get('/fr/holding', ['X-Inertia' => 'true', 'X-Inertia-Version' => 'ancienne'])
+            ->assertStatus(409)
+            ->assertHeader('Cache-Control', 'no-store, private');
+
+        $this->flushHeaders();
+        $admin = User::factory()->create();
+        $admin->assignRole('admin');
+        $this->actingAs($admin);
+
+        foreach (['/admin/projets', '/fr'] as $url) {
+            $this->get($url)->assertOk()->assertHeader('Cache-Control', 'no-store, private');
+        }
+
+        $this->post('/logout')->assertRedirect()->assertHeader('Cache-Control', 'no-store, private');
     }
 
     public function test_les_filtres_de_la_liste(): void
