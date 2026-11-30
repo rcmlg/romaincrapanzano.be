@@ -1,0 +1,55 @@
+<?php
+
+return [
+    'accepted' => 'Le champ :attribute doit être accepté.',
+    'array' => 'Le champ :attribute doit être une liste.',
+    'before_or_equal' => 'Le champ :attribute doit être une date antérieure ou égale à aujourd\'hui.',
+    'between' => [
+        'numeric' => 'Le champ :attribute doit être entre :min et :max.',
+        'string' => 'Le champ :attribute doit contenir entre :min et :max caractères.',
+    ],
+    'boolean' => 'Le champ :attribute doit être vrai ou faux.',
+    'confirmed' => 'La confirmation du champ :attribute ne correspond pas.',
+    'current_password' => 'Le mot de passe est incorrect.',
+    'date' => 'Le champ :attribute n\'est pas une date valide.',
+    'email' => 'Le champ :attribute doit être une adresse e-mail valide.',
+    'enum' => 'La valeur de :attribute n\'est pas valide.',
+    'exists' => 'La valeur de :attribute n\'existe pas.',
+    'gte' => [
+        'numeric' => 'Le champ :attribute doit être supérieur ou égal à :value.',
+    ],
+    'image' => 'Le fichier :attribute doit être une image.',
+    'in' => 'La valeur de :attribute n\'est pas valide.',
+    'integer' => 'Le champ :attribute doit être un nombre entier.',
+    'max' => [
+        'array' => 'Le champ :attribute ne peut pas contenir plus de :max éléments.',
+        'file' => 'Le fichier :attribute ne peut pas dépasser :max Ko.',
+        'numeric' => 'Le champ :attribute ne peut pas dépasser :max.',
+        'string' => 'Le champ :attribute ne peut pas dépasser :max caractères.',
+    ],
+    'mimes' => 'Le fichier :attribute doit être de type : :values.',
+    'min' => [
+        'numeric' => 'Le champ :attribute doit être au moins :min.',
+        'string' => 'Le champ :attribute doit contenir au moins :min caractères.',
+    ],
+    'numeric' => 'Le champ :attribute doit être un nombre.',
+    'regex' => 'Le format du champ :attribute n\'est pas valide (minuscules, chiffres et tirets).',
+    'required' => 'Le champ :attribute est obligatoire.',
+    'required_without' => 'Le champ :attribute est obligatoire.',
+    'string' => 'Le champ :attribute doit être un texte.',
+    'unique' => 'Cette valeur de :attribute est déjà utilisée.',
+    'url' => 'Le champ :attribute doit être une adresse web complète (https://…).',
+    'uploaded' => 'L\'envoi du fichier :attribute a échoué.',
+
+    'attributes' => [
+        'nom' => 'nom',
+        'nom.fr' => 'nom (FR)',
+        'type' => 'type',
+        'ville' => 'ville',
+        'email' => 'e-mail',
+        'role' => 'rôle',
+        'photos' => 'photos',
+        'photos.*' => 'photo',
+        'note' => 'note',
+    ],
+];
