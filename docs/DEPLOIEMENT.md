@@ -2,7 +2,7 @@
 
 ## Prérequis serveur
 
-- PHP 8.3+ avec `gd`, `exif`, `fileinfo`, `pdo_mysql`
+- PHP 8.4+ avec `gd`, `exif`, `fileinfo`, `pdo_mysql`
 - MySQL 8 ou MariaDB 10.4+
 - Node 22+ (build des assets **et** images de partage)
 - Chrome ou Chromium (images de partage via Browsershot), par ex. `apt install chromium`
