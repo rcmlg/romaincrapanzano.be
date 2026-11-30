@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+<metadata><rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:dc="http://purl.org/dc/elements/1.1/"><rdf:Description rdf:about=""><dc:publisher>Crapanzano Martin</dc:publisher><dc:rights>© Crapanzano Martin. Tous droits réservés. All rights reserved.</dc:rights><dc:source>https://romaincrapanzano.be/fr/charte-graphique</dc:source></rdf:Description></rdf:RDF></metadata>
+<defs>
+  <clipPath id="disc-a"><circle cx="256" cy="256" r="200"/></clipPath>
+  <mask id="cut-a" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512">
+    <rect width="512" height="512" fill="#fff"/><path d="M120.46,361.89 A172.0,172.0 0 1 1 407.87,175.25" stroke="#000" stroke-width="84" fill="none"/><path d="M214.39,422.89 A172.0,172.0 0 0 1 116.85,357.10" stroke="#000" stroke-width="84" fill="none"/><path d="M325.96,413.13 A172.0,172.0 0 0 1 208.59,421.34" stroke="#000" stroke-width="84" fill="none"/><path d="M407.87,336.75 A172.0,172.0 0 0 1 320.43,415.48" stroke="#000" stroke-width="84" fill="none"/>
+  </mask>
+</defs>
+<g clip-path="url(#disc-a)"><path d="M172.00,430.00 L172.00,158.00 L316.00,262.00 L460.00,158.00 L460.00,430.00 L404.00,430.00 L404.00,267.52 L316.00,331.08 L228.00,267.52 L228.00,430.00 Z" fill="#141414" mask="url(#cut-a)"/></g>
+<path d="M113.41,352.18 A172.0,172.0 0 1 1 401.86,164.85" stroke="#141414" stroke-width="56" fill="none"/>
+<path d="M202.85,419.58 A172.0,172.0 0 0 1 124.24,366.56" stroke="#141414" stroke-width="56" fill="none"/>
+<path d="M314.83,417.63 A172.0,172.0 0 0 1 220.24,424.24" stroke="#FDDA24" stroke-width="56" fill="none"/>
+<path d="M401.86,347.15 A172.0,172.0 0 0 1 331.40,410.59" stroke="#EF3340" stroke-width="56" fill="none"/>
+</svg>

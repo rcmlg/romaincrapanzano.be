@@ -12,6 +12,7 @@ return [
     'segments' => [
         'projets' => ['fr' => 'projets', 'nl' => 'projecten', 'de' => 'projekte', 'en' => 'projects'],
         'avancement' => ['fr' => 'avancement', 'nl' => 'voortgang', 'de' => 'fortschritt', 'en' => 'progress'],
+        'charte' => ['fr' => 'charte-graphique', 'nl' => 'huisstijl', 'de' => 'markenrichtlinien', 'en' => 'brand'],
         'holding' => ['fr' => 'holding', 'nl' => 'holding', 'de' => 'holding', 'en' => 'holding'],
     ],
 

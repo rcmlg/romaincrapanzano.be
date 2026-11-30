@@ -22,6 +22,7 @@ foreach (config('site.locales') as $locale => $_) {
             Route::get($segment('projets').'/{slug}', [SiteController::class, 'projet'])->name('projets.show');
             Route::get($segment('avancement'), [SiteController::class, 'avancement'])->name('avancement');
             Route::get($segment('holding'), [SiteController::class, 'holding'])->name('holding');
+            Route::get($segment('charte'), [SiteController::class, 'charte'])->name('charte');
         });
 }
 

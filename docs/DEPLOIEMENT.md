@@ -48,6 +48,9 @@ autorestart=true
 user=www-data
 ```
 
+Après un changement de logo ou des règles d'utilisation, recrée les fichiers à télécharger sur le PC avec
+`php artisan charte:kit`, puis envoie `public/brand/kit` sur GitHub.
+
 Pour (re)générer toutes les images d'un coup : `php artisan projets:images`.
 
 ## Après chaque mise à jour

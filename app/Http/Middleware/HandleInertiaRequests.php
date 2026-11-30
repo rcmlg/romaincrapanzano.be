@@ -46,6 +46,7 @@ class HandleInertiaRequests extends Middleware
                 'perso' => Localisation::url('projets.index', ['categorie' => 'perso']),
                 'avancement' => Localisation::url('avancement'),
                 'holding' => Localisation::url('holding'),
+                'charte' => Localisation::url('charte'),
             ],
             'contacts' => fn () => (object) array_filter(config('site.contacts')),
         ];

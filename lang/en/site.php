@@ -14,6 +14,7 @@ return [
         'perso' => 'Personal',
         'avancement' => 'Progress',
         'holding' => 'The holding',
+        'charte' => 'Brand guidelines',
         'ouvrir_menu' => 'Open menu',
         'fermer_menu' => 'Close menu',
         'langue' => 'Language',

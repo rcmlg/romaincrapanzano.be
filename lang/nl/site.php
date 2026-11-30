@@ -14,6 +14,7 @@ return [
         'perso' => 'Persoonlijk',
         'avancement' => 'De voortgang',
         'holding' => 'De holding',
+        'charte' => 'Huisstijl',
         'ouvrir_menu' => 'Menu openen',
         'fermer_menu' => 'Menu sluiten',
         'langue' => 'Taal',

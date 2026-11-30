@@ -14,6 +14,7 @@ return [
         'perso' => 'Projets perso',
         'avancement' => "L'avancement",
         'holding' => 'La holding',
+        'charte' => 'Charte graphique',
         'ouvrir_menu' => 'Ouvrir le menu',
         'fermer_menu' => 'Fermer le menu',
         'langue' => 'Langue',

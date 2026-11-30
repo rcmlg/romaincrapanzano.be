@@ -9,6 +9,7 @@ use App\Support\Apercu;
 use Database\Seeders\ProjetsSeeder;
 use Database\Seeders\RolesSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Arr;
 use Inertia\Testing\AssertableInertia as Assert;
 use Tests\TestCase;
 
@@ -94,6 +95,7 @@ class SitePublicTest extends TestCase
                 ['projets.show', ['slug' => 'jobbridge'], 'site/Projet'],
                 ['avancement', [], 'site/Avancement'],
                 ['holding', [], 'site/Holding'],
+                ['charte', [], 'site/Charte'],
             ] as [$nom, $parametres, $composant]) {
                 $this->get(route("{$locale}.{$nom}", $parametres))
                     ->assertOk()
@@ -103,6 +105,42 @@ class SitePublicTest extends TestCase
                         ->has('avancement.niveaux', 4)
                         ->has("alternates.{$locale}"));
             }
+        }
+    }
+
+    public function test_la_charte_propose_des_logos_marques_et_identiques(): void
+    {
+        $cles = array_keys(Arr::dot(trans('charte', [], 'fr')));
+
+        foreach (['nl', 'de', 'en'] as $locale) {
+            $this->assertSame($cles, array_keys(Arr::dot(trans('charte', [], $locale))), $locale);
+        }
+
+        $this->get('/fr/charte-graphique')->assertOk()->assertInertia(fn (Assert $p) => $p
+            ->has('logos', 9)
+            ->has('couleurs', 4));
+        $this->get('/sitemap.xml')->assertSee('/nl/huisstijl', false);
+
+        $kit = public_path(config('charte.dossier'));
+        $this->assertFileExists($kit.'/'.config('charte.archive'));
+
+        foreach (config('charte.logos') as $logo) {
+            $nom = $logo['fichier'];
+            $svg = file_get_contents("{$kit}/{$nom}.svg");
+
+            $this->assertStringContainsString('<dc:rights>©', $svg);
+            $this->assertNotFalse(simplexml_load_string($svg));
+            $this->assertSame(
+                file_get_contents(public_path("brand/{$nom}.svg")),
+                preg_replace('~\n<metadata>.*?</metadata>~s', '', $svg),
+            );
+
+            $png = file_get_contents("{$kit}/{$nom}.png");
+            $original = file_get_contents(public_path("brand/{$nom}.png"));
+
+            $this->assertStringContainsString('© Crapanzano Martin', $png);
+            $this->assertStringEndsWith(substr($original, 33), $png);
+            $this->assertNotFalse(imagecreatefromstring($png));
         }
     }
 

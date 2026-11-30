@@ -27,7 +27,7 @@ class SitemapController extends Controller
 
     protected function groupes(): array
     {
-        $pages = collect(['accueil', 'projets.index', 'avancement', 'holding'])->map(fn (string $route) => [
+        $pages = collect(['accueil', 'projets.index', 'avancement', 'holding', 'charte'])->map(fn (string $route) => [
             'urls' => collect(Localisation::locales())
                 ->mapWithKeys(fn ($l) => [$l => Localisation::url($route, [], $l)])
                 ->all(),

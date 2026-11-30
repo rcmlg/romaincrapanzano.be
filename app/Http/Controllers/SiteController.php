@@ -125,6 +125,27 @@ class SiteController extends Controller
         return Inertia::render('site/Holding');
     }
 
+    public function charte(): Response
+    {
+        $this->seo->titre(trans('charte.titre'))->description(trans('charte.intro'));
+
+        $dossier = config('charte.dossier');
+
+        return Inertia::render('site/Charte', [
+            'textes' => trans('charte'),
+            'logos' => collect(config('charte.logos'))->map(fn (array $logo) => [
+                'cle' => $logo['cle'],
+                'groupe' => $logo['groupe'],
+                'fond' => $logo['fond'],
+                'apercu' => "brand/{$logo['fichier']}.svg",
+                'svg' => "{$dossier}/{$logo['fichier']}.svg",
+                'png' => "{$dossier}/{$logo['fichier']}.png",
+            ]),
+            'couleurs' => config('charte.couleurs'),
+            'archive' => $dossier.'/'.config('charte.archive'),
+        ]);
+    }
+
     protected function projets(): Builder
     {
         return Projet::query()

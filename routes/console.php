@@ -3,6 +3,7 @@
 use App\Models\Projet;
 use App\Models\User;
 use App\Services\ImagesPartage;
+use App\Services\KitLogos;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Hash;
@@ -85,3 +86,7 @@ Artisan::command('admin:creer', function () {
 
     return 0;
 })->purpose('Crée un compte admin en demandant son mot de passe');
+
+Artisan::command('charte:kit', function (KitLogos $kit) {
+    $this->info("Kit créé : {$kit->generer()} fichiers et une archive ZIP.");
+})->purpose('Crée les logos à télécharger, avec leur mention de droits');

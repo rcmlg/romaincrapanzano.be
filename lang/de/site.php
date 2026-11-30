@@ -14,6 +14,7 @@ return [
         'perso' => 'Persönlich',
         'avancement' => 'Der Fortschritt',
         'holding' => 'Die Holding',
+        'charte' => 'Markenrichtlinien',
         'ouvrir_menu' => 'Menü öffnen',
         'fermer_menu' => 'Menü schließen',
         'langue' => 'Sprache',
