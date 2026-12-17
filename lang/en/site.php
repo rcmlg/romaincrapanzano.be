@@ -15,6 +15,8 @@ return [
         'avancement' => 'Progress',
         'holding' => 'The holding',
         'charte' => 'Brand guidelines',
+        'rejoindre' => 'Join us',
+        'dossier' => 'My application',
         'ouvrir_menu' => 'Open menu',
         'fermer_menu' => 'Close menu',
         'langue' => 'Language',

@@ -2,6 +2,7 @@
 
 namespace App\Http\Middleware;
 
+use App\Models\Offre;
 use App\Support\Apercu;
 use App\Support\Localisation;
 use App\Support\Seo;
@@ -47,7 +48,10 @@ class HandleInertiaRequests extends Middleware
                 'avancement' => Localisation::url('avancement'),
                 'holding' => Localisation::url('holding'),
                 'charte' => Localisation::url('charte'),
+                'rejoindre' => Localisation::url('recrutement.index'),
+                'dossier' => Localisation::url('candidat.dossier'),
             ],
+            'offres_ouvertes' => fn () => Offre::query()->acceptantCandidatures()->count(),
             'contacts' => fn () => (object) array_filter(config('site.contacts')),
         ];
     }

@@ -18,6 +18,9 @@
         @if ($site && isset($page['props']['seo']))
             @php($seo = $page['props']['seo'])
             <meta name="description" content="{{ $seo['description'] }}">
+            @if (! empty($seo['robots']))
+                <meta name="robots" content="{{ $seo['robots'] }}">
+            @endif
             <link rel="canonical" href="{{ $seo['canonical'] }}">
             @foreach ($seo['alternates'] as $langue => $url)
                 <link rel="alternate" hreflang="{{ $langue }}" href="{{ $url }}">

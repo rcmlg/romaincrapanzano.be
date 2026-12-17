@@ -19,12 +19,18 @@ class RolesSeeder extends Seeder
         'projets.traduire',
         'photos.gerer',
         'utilisateurs.gerer',
+        'recrutement.voir',
+        'candidatures.examiner',
+        'recrutement.gerer',
+        'formulaires.gerer',
+        'formulaires.reponses',
     ];
 
     public const ROLES = [
         'admin' => self::PERMISSIONS,
         'redacteur' => ['acces-admin', 'projets.voir', 'projets.creer', 'projets.modifier', 'projets.traduire', 'photos.gerer'],
         'traducteur' => ['acces-admin', 'projets.voir', 'projets.traduire'],
+        'recruteur' => ['acces-admin', 'recrutement.voir', 'candidatures.examiner'],
     ];
 
     public function run(): void

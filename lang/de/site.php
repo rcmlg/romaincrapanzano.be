@@ -15,6 +15,8 @@ return [
         'avancement' => 'Der Fortschritt',
         'holding' => 'Die Holding',
         'charte' => 'Markenrichtlinien',
+        'rejoindre' => 'Mitmachen',
+        'dossier' => 'Meine Bewerbung',
         'ouvrir_menu' => 'Menü öffnen',
         'fermer_menu' => 'Menü schließen',
         'langue' => 'Sprache',

@@ -15,6 +15,8 @@ return [
         'avancement' => 'De voortgang',
         'holding' => 'De holding',
         'charte' => 'Huisstijl',
+        'rejoindre' => 'Meedoen',
+        'dossier' => 'Mijn sollicitatie',
         'ouvrir_menu' => 'Menu openen',
         'fermer_menu' => 'Menu sluiten',
         'langue' => 'Taal',

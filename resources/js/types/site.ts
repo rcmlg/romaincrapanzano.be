@@ -66,6 +66,8 @@ export type LiensSite = {
     avancement: string;
     holding: string;
     charte: string;
+    rejoindre: string;
+    dossier: string;
 };
 
 export type LogoCharte = {

@@ -13,6 +13,8 @@ const navigation = computed(() => [
     { href: liens.value.avancement, libelle: t('nav.avancement') },
     { href: liens.value.holding, libelle: t('nav.holding') },
     { href: liens.value.charte, libelle: t('nav.charte') },
+    { href: liens.value.rejoindre, libelle: t('nav.rejoindre') },
+    { href: liens.value.dossier, libelle: t('nav.dossier') },
 ]);
 
 const annee = new Date().getFullYear();

@@ -15,6 +15,8 @@ return [
         'avancement' => "L'avancement",
         'holding' => 'La holding',
         'charte' => 'Charte graphique',
+        'rejoindre' => 'Nous rejoindre',
+        'dossier' => 'Ma candidature',
         'ouvrir_menu' => 'Ouvrir le menu',
         'fermer_menu' => 'Fermer le menu',
         'langue' => 'Langue',

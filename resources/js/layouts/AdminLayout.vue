@@ -1,8 +1,13 @@
 <script setup lang="ts">
 import { Link, router, usePage } from '@inertiajs/vue3';
 import {
+    Briefcase,
+    ClipboardCheck,
     ExternalLink,
+    FileText,
     FolderKanban,
+    Inbox,
+    MessageSquareText,
     LayoutGrid,
     LogOut,
     Menu,
@@ -36,6 +41,36 @@ const navigation = computed(() =>
             visible: peut('projets.voir'),
         },
         {
+            href: url('admin/recrutement/candidatures'),
+            libelle: 'Candidatures',
+            icone: Inbox,
+            visible: peut('recrutement.voir'),
+        },
+        {
+            href: url('admin/recrutement/offres'),
+            libelle: 'Offres',
+            icone: Briefcase,
+            visible: peut('recrutement.gerer'),
+        },
+        {
+            href: url('admin/recrutement/tests'),
+            libelle: 'Tests',
+            icone: ClipboardCheck,
+            visible: peut('recrutement.gerer'),
+        },
+        {
+            href: url('admin/recrutement/reponses-types'),
+            libelle: 'Réponses types',
+            icone: MessageSquareText,
+            visible: peut('recrutement.gerer'),
+        },
+        {
+            href: url('admin/formulaires'),
+            libelle: 'Formulaires',
+            icone: FileText,
+            visible: peut('formulaires.gerer'),
+        },
+        {
             href: url('admin/utilisateurs'),
             libelle: 'Utilisateurs',
             icone: Users,
@@ -48,6 +83,7 @@ const libellesRoles: Record<string, string> = {
     admin: 'Admin',
     redacteur: 'Rédacteur',
     traducteur: 'Traducteur',
+    recruteur: 'Recruteur',
 };
 
 function actif(href: string, exact = false): boolean {

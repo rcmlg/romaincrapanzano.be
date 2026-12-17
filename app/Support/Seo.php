@@ -18,6 +18,15 @@ class Seo
 
     public array $jsonLd = [];
 
+    public bool $indexable = true;
+
+    public function indexer(bool $indexable): static
+    {
+        $this->indexable = $indexable;
+
+        return $this;
+    }
+
     public function titre(string $titre): static
     {
         $this->titre = $titre;
@@ -81,6 +90,7 @@ class Seo
             'type' => $this->type,
             'locale' => str_replace('-', '_', config("site.locales.{$locale}.intl", $locale)),
             'json_ld' => $this->jsonLd,
+            'robots' => $this->indexable ? null : 'noindex, nofollow',
         ];
     }
 }

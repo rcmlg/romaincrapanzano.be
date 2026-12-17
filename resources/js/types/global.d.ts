@@ -33,6 +33,7 @@ declare module '@inertiajs/core' {
             avancement: Avancement;
             apercu: boolean;
             liens: LiensSite;
+            offres_ouvertes: number;
             contacts: ContactsSite;
             [key: string]: unknown;
         };

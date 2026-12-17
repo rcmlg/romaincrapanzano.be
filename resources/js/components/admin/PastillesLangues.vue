@@ -1,13 +1,13 @@
 <script setup lang="ts">
 import { LANGUES } from '@/composables/useAdmin';
 
-defineProps<{ incompletes: string[] }>();
+defineProps<{ incompletes: string[]; langues?: readonly string[] }>();
 </script>
 
 <template>
     <span class="inline-flex gap-1">
         <span
-            v-for="l in LANGUES"
+            v-for="l in langues ?? LANGUES"
             :key="l"
             :title="
                 incompletes.includes(l)

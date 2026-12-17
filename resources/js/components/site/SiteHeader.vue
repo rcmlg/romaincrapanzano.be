@@ -15,6 +15,9 @@ const navigation = computed(() => [
     { href: liens.value.perso, libelle: t('nav.perso'), categorie: 'perso' },
     { href: liens.value.avancement, libelle: t('nav.avancement') },
     { href: liens.value.holding, libelle: t('nav.holding') },
+    ...((page.props.offres_ouvertes ?? 0) > 0
+        ? [{ href: liens.value.rejoindre, libelle: t('nav.rejoindre') }]
+        : []),
 ]);
 
 const categorie = computed(() => {

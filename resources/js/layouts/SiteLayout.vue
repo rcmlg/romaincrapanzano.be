@@ -3,6 +3,7 @@ import { watch } from 'vue';
 import BandeauApercu from '@/components/site/BandeauApercu.vue';
 import SiteFooter from '@/components/site/SiteFooter.vue';
 import SiteHeader from '@/components/site/SiteHeader.vue';
+import { Toaster } from '@/components/ui/sonner';
 import { useSite } from '@/composables/useSite';
 
 const { t, locale } = useSite();
@@ -26,5 +27,6 @@ watch(locale, (l) => (document.documentElement.lang = l), {
         </main>
         <SiteFooter />
         <BandeauApercu />
+        <Toaster position="bottom-center" />
     </div>
 </template>

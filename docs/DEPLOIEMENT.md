@@ -88,6 +88,17 @@ php artisan migrate --force
 php artisan optimize
 ```
 
+## Recrutement
+
+- **Rôles** : après la première migration du recrutement, lance `php artisan db:seed --class=RolesSeeder --force`
+  pour créer le rôle recruteur et ses droits.
+- **Purge des données (6 mois)** : `php artisan recrutement:purger` tourne chaque jour à 3 h 30 grâce au planificateur.
+  Il faut une tâche cron qui lance le planificateur chaque minute :
+  `* * * * * cd ~/romaincrapanzano.be && php artisan schedule:run >> /dev/null 2>&1`
+- **E-mails** : les codes, les liens privés, les messages et les décisions partent tout de suite, sans file d'attente.
+  Renseigne `MAIL_MAILER=smtp`, `MAIL_HOST`, `MAIL_PORT`, `MAIL_USERNAME`, `MAIL_PASSWORD`, `MAIL_FROM_ADDRESS`
+  et `MAIL_FROM_NAME` dans le `.env` du serveur. Sans eux, aucun candidat ne peut recevoir son code.
+
 Les projets et leurs photos ne sont pas dans le dépôt : ils se gèrent dans l'admin du site en ligne.
 N'importe pas la base du PC par-dessus celle du serveur, tu perdrais les changements faits en ligne.
 

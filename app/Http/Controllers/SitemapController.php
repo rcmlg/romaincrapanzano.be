@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Offre;
 use App\Models\Projet;
 use App\Support\Localisation;
 use App\Support\PresentateurProjet;
@@ -19,7 +20,7 @@ class SitemapController extends Controller
     public function robots(): Response
     {
         $lignes = app()->isProduction()
-            ? ['User-agent: *', 'Disallow: /admin', 'Disallow: /login', '', 'Sitemap: '.route('sitemap')]
+            ? ['User-agent: *', 'Disallow: /admin', 'Disallow: /login', 'Disallow: /*/mon-dossier', 'Disallow: /*/mijn-dossier', 'Disallow: /*/meine-bewerbung', 'Disallow: /*/my-application', '', 'Sitemap: '.route('sitemap')]
             : ['User-agent: *', 'Disallow: /'];
 
         return response(implode("\n", $lignes)."\n", 200, ['Content-Type' => 'text/plain']);
@@ -27,7 +28,7 @@ class SitemapController extends Controller
 
     protected function groupes(): array
     {
-        $pages = collect(['accueil', 'projets.index', 'avancement', 'holding', 'charte'])->map(fn (string $route) => [
+        $pages = collect(['accueil', 'projets.index', 'avancement', 'holding', 'charte', 'recrutement.index'])->map(fn (string $route) => [
             'urls' => collect(Localisation::locales())
                 ->mapWithKeys(fn ($l) => [$l => Localisation::url($route, [], $l)])
                 ->all(),
@@ -39,6 +40,13 @@ class SitemapController extends Controller
             'modifie' => $p->updated_at?->toAtomString(),
         ]);
 
-        return $pages->concat($projets)->values()->all();
+        $offres = Offre::query()->visibles()->get()->map(fn (Offre $o) => [
+            'urls' => collect(Localisation::locales())
+                ->mapWithKeys(fn ($l) => [$l => Localisation::url('recrutement.offre', ['slug' => $o->slug], $l)])
+                ->all(),
+            'modifie' => $o->updated_at?->toAtomString(),
+        ]);
+
+        return $pages->concat($projets)->concat($offres)->values()->all();
     }
 }

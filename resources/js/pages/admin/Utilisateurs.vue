@@ -24,12 +24,15 @@ const libelles: Record<string, string> = {
     admin: 'Admin',
     redacteur: 'Rédacteur',
     traducteur: 'Traducteur',
+    recruteur: 'Recruteur',
 };
 const descriptions: Record<string, string> = {
-    admin: 'Tout : publie, supprime, gère les comptes.',
+    admin: 'Tout : publie, supprime, gère les comptes et le recrutement.',
     redacteur:
         'Écrit et modifie les brouillons, ajoute des images. Ne publie pas.',
     traducteur: 'Ne modifie que les textes NL, DE et EN.',
+    recruteur:
+        'Examine les candidatures et écrit aux candidats. Ne touche ni aux offres ni aux projets.',
 };
 
 const moi = computed(() => page.props.auth.user?.id);
