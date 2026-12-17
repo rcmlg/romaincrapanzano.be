@@ -75,6 +75,7 @@ return [
         'deja' => 'Je hebt al op deze vacature gesolliciteerd.',
         'voir_candidature' => 'Mijn sollicitatie bekijken',
         'blocage' => [
+            'bientot' => 'Solliciteren kan vanaf :date.',
             'fermee' => 'Solliciteren voor deze vacature is gesloten.',
             'complete' => 'Alle plaatsen voor deze vacature zijn ingevuld.',
         ],

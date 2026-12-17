@@ -107,6 +107,14 @@ const erreurs = computed(
     () => form.errors as Record<string, string | undefined>,
 );
 
+const texteBlocage = computed(() =>
+    props.offre.blocage
+        ? t(`offre.blocage.${props.offre.blocage}`, {
+              date: date(props.offre.ouvre_le, true),
+          })
+        : '',
+);
+
 const infos = computed(() =>
     [
         {
@@ -271,6 +279,12 @@ const infos = computed(() =>
                     {{ t('postuler.titre') }}
                     <ArrowRight class="size-4" aria-hidden="true" />
                 </a>
+                <p
+                    v-else-if="offre.blocage === 'bientot'"
+                    class="mt-4 border-l-4 border-jaune bg-gris-50 p-4 text-sm font-semibold"
+                >
+                    {{ texteBlocage }}
+                </p>
             </aside>
         </div>
 
@@ -294,9 +308,14 @@ const infos = computed(() =>
 
             <p
                 v-else-if="offre.blocage"
-                class="mt-6 border-l-4 border-rouge bg-gris-50 p-6 font-semibold"
+                :class="[
+                    'mt-6 border-l-4 bg-gris-50 p-6 font-semibold',
+                    offre.blocage === 'bientot'
+                        ? 'border-jaune'
+                        : 'border-rouge',
+                ]"
             >
-                {{ t(`offre.blocage.${offre.blocage}`) }}
+                {{ texteBlocage }}
             </p>
 
             <form

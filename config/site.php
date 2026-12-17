@@ -2,6 +2,8 @@
 
 return [
 
+    'fuseau' => 'Europe/Brussels',
+
     'locales' => [
         'fr' => ['nom' => 'Français', 'intl' => 'fr-BE'],
         'nl' => ['nom' => 'Nederlands', 'intl' => 'nl-BE'],

@@ -6,6 +6,7 @@ use App\Enums\TypeOffre;
 use App\Models\Candidat;
 use App\Models\Candidature;
 use App\Models\Offre;
+use App\Support\HeureLocale;
 use App\Support\Localisation;
 use App\Support\Recrutement\AccesCandidat;
 use App\Support\Recrutement\PresentateurOffre;
@@ -91,7 +92,7 @@ class RecrutementController extends Controller
         $offre->load('formulaire');
 
         if ($blocage = $offre->blocage()) {
-            return back()->withErrors(['offre' => trans("recrutement.offre.blocage.{$blocage}")]);
+            return back()->withErrors(['offre' => trans("recrutement.offre.blocage.{$blocage}", ['date' => HeureLocale::locale($offre->ouvre_le)?->locale(app()->getLocale())->isoFormat('LLL')])]);
         }
 
         $candidat = AccesCandidat::actuel($request);

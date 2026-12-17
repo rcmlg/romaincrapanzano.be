@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Enums\StatutFormulaire;
+use App\Support\HeureLocale;
 use App\Support\Recrutement\SchemaFormulaire;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -98,9 +99,7 @@ class Formulaire extends Model
             return 'ferme';
         }
 
-        $fermeLe = $this->reglage('ferme_le');
-
-        if ($fermeLe && now()->greaterThan($fermeLe)) {
+        if (HeureLocale::lire($this->reglage('ferme_le'))?->isPast()) {
             return 'ferme';
         }
 

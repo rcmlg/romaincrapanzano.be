@@ -67,7 +67,7 @@ Artisan::command('recrutement:purger', function () {
         ->whereNull('cloturee_le')
         ->where('updated_at', '<=', $limite)
         ->get()
-        ->filter(fn (Candidature $c) => $c->offre->blocage() !== null);
+        ->filter(fn (Candidature $c) => ! in_array($c->offre->blocage(), [null, 'bientot'], true));
     $oubliees->each->supprimerAvecDonnees();
 
     $candidats = Candidat::query()->whereDoesntHave('candidatures')->where('created_at', '<=', now()->subDay())->delete();
@@ -77,4 +77,4 @@ Artisan::command('recrutement:purger', function () {
     $this->info("Supprimé : {$cloturees->count()} candidatures clôturées, {$oubliees->count()} sans suite, {$candidats} candidats sans dossier, {$reponses} réponses de formulaire.");
 })->purpose('Efface les données de recrutement plus vieilles que la durée de conservation');
 
-Schedule::command('recrutement:purger')->dailyAt('03:30');
+Schedule::command('recrutement:purger')->dailyAt('03:30')->timezone(config('site.fuseau'));

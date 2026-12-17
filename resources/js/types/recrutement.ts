@@ -58,6 +58,7 @@ export type OffreCarte = {
     temps: string;
     heures_semaine: number | null;
     salaire: SalaireOffre | null;
+    ouvre_le: string | null;
     ferme_le: string | null;
     places: number | null;
     places_restantes: number | null;
@@ -70,7 +71,6 @@ export type OffreComplete = OffreCarte & {
     missions: string[];
     profil: string[];
     avantages: string[];
-    ouvre_le: string | null;
     publiee_le: string;
 };
 

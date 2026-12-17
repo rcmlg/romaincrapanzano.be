@@ -22,11 +22,16 @@ defineProps<{
         acceptees: number;
         places: number | null;
         ferme_le: string | null;
+        programmee_le: string | null;
         url: string | null;
     }[];
 }>();
 
-const { url, dateCourte } = useAdmin();
+const { url, dateCourte, dateHeure } = useAdmin();
+
+function statut(o: { statut: string; programmee_le: string | null }) {
+    return STATUTS_OFFRE[o.programmee_le ? 'programmee' : o.statut];
+}
 </script>
 
 <template>
@@ -85,11 +90,17 @@ const { url, dateCourte } = useAdmin();
                         <span
                             :class="[
                                 'inline-flex h-6 items-center px-2 text-[10px] font-semibold tracking-[0.1em] uppercase',
-                                STATUTS_OFFRE[o.statut]?.[1],
+                                statut(o)?.[1],
                             ]"
                         >
-                            {{ STATUTS_OFFRE[o.statut]?.[0] }}
+                            {{ statut(o)?.[0] }}
                         </span>
+                        <p
+                            v-if="o.programmee_le"
+                            class="mt-1 text-xs text-gris-600"
+                        >
+                            candidatures le {{ dateHeure(o.programmee_le) }}
+                        </p>
                     </td>
                     <td class="px-4 py-3">
                         <Link

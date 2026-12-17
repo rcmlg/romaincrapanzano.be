@@ -58,5 +58,24 @@ export function useAdmin() {
         }).format(new Date(iso));
     }
 
-    return { url, peut, postJson, traduitVide, dateCourte, permissions };
+    function dateHeure(iso: string): string {
+        return new Intl.DateTimeFormat('fr-BE', {
+            day: 'numeric',
+            month: 'short',
+            year: 'numeric',
+            hour: '2-digit',
+            minute: '2-digit',
+            timeZone: 'Europe/Brussels',
+        }).format(new Date(iso));
+    }
+
+    return {
+        url,
+        peut,
+        postJson,
+        traduitVide,
+        dateCourte,
+        dateHeure,
+        permissions,
+    };
 }

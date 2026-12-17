@@ -18,6 +18,7 @@ export const TYPES_REMUNERES = [
 export const STATUTS_OFFRE: Record<string, [string, string]> = {
     brouillon: ['Brouillon', 'bg-jaune'],
     ouverte: ['Ouverte', 'bg-ink text-white'],
+    programmee: ['Annoncée', 'border border-ink'],
     fermee: ['Fermée', 'border border-gris-400 text-gris-600'],
 };
 

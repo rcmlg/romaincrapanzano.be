@@ -10,6 +10,7 @@ use App\Enums\Teletravail;
 use App\Enums\Temps;
 use App\Enums\TypeOffre;
 use App\Models\Concerns\ContenuTraduit;
+use Carbon\CarbonInterface;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -76,18 +77,27 @@ class Offre extends Model
 
     public function scopeVisibles(Builder $query): void
     {
-        $query->where('statut', StatutOffre::Ouverte)
-            ->where(fn (Builder $q) => $q->whereNull('ouvre_le')->orWhere('ouvre_le', '<=', now()));
+        $query->where('statut', StatutOffre::Ouverte);
     }
 
-    public function scopeAcceptantCandidatures(Builder $query): void
+    public function scopeAnnoncees(Builder $query): void
     {
         $query->visibles()->where(fn (Builder $q) => $q->whereNull('ferme_le')->orWhere('ferme_le', '>', now()));
     }
 
     public function estVisible(): bool
     {
-        return $this->statut === StatutOffre::Ouverte && (! $this->ouvre_le || $this->ouvre_le->isPast());
+        return $this->statut === StatutOffre::Ouverte;
+    }
+
+    public function programmeeLe(): ?string
+    {
+        return $this->statut === StatutOffre::Ouverte && $this->ouvre_le?->isFuture() ? $this->ouvre_le->toIso8601String() : null;
+    }
+
+    public function publieeLe(): CarbonInterface
+    {
+        return $this->ouvre_le?->isPast() ? $this->ouvre_le : $this->created_at;
     }
 
     public function placesPrises(): int
@@ -103,6 +113,10 @@ class Offre extends Model
 
         if ($this->ferme_le && $this->ferme_le->isPast()) {
             return 'fermee';
+        }
+
+        if ($this->ouvre_le?->isFuture()) {
+            return 'bientot';
         }
 
         if ($this->places && $this->placesPrises() >= $this->places) {

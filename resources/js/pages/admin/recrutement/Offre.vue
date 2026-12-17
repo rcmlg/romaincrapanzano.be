@@ -53,6 +53,7 @@ const props = defineProps<{
         places: number | null;
         ouvre_le: string | null;
         ferme_le: string | null;
+        programmee_le: string | null;
         score_min: number | null;
         candidatures: number;
         url: string | null;
@@ -72,7 +73,14 @@ const props = defineProps<{
     }[];
 }>();
 
-const { url } = useAdmin();
+const { url, dateHeure } = useAdmin();
+
+const badge = computed(
+    () =>
+        STATUTS_OFFRE[
+            props.offre.programmee_le ? 'programmee' : props.offre.statut
+        ],
+);
 
 const form = useForm({
     ...props.offre,
@@ -210,10 +218,10 @@ const avertissementsLangues = computed(() =>
         <span
             :class="[
                 'inline-flex h-6 items-center px-2 text-[10px] font-semibold tracking-[0.1em] uppercase',
-                STATUTS_OFFRE[offre.statut]?.[1],
+                badge?.[1],
             ]"
         >
-            {{ STATUTS_OFFRE[offre.statut]?.[0] }}
+            {{ badge?.[0] }}
         </span>
         <a
             v-if="offre.url"
@@ -242,6 +250,14 @@ const avertissementsLangues = computed(() =>
         <span v-for="(e, k) in form.errors" :key="k" class="block">{{
             e
         }}</span>
+    </p>
+
+    <p
+        v-if="offre.programmee_le"
+        class="mb-6 border-l-4 border-jaune bg-white p-4 text-sm"
+    >
+        <strong>Visible sur le site, candidatures pas encore ouvertes.</strong>
+        On pourra postuler à partir du {{ dateHeure(offre.programmee_le) }}.
     </p>
 
     <div class="grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_340px]">
@@ -670,7 +686,7 @@ const avertissementsLangues = computed(() =>
             <Champ
                 libelle="Ouverture"
                 pour="ouvre"
-                aide="Vide = dès l'ouverture"
+                aide="Début des candidatures, heure belge. Vide = tout de suite"
                 :erreur="erreurs.ouvre_le"
             >
                 <input

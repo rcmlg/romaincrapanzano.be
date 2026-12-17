@@ -51,7 +51,7 @@ class HandleInertiaRequests extends Middleware
                 'rejoindre' => Localisation::url('recrutement.index'),
                 'dossier' => Localisation::url('candidat.dossier'),
             ],
-            'offres_ouvertes' => fn () => Offre::query()->acceptantCandidatures()->count(),
+            'offres_ouvertes' => fn () => Offre::query()->annoncees()->count(),
             'contacts' => fn () => (object) array_filter(config('site.contacts')),
         ];
     }

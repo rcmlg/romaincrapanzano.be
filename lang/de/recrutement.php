@@ -75,6 +75,7 @@ return [
         'deja' => 'Du hast dich schon auf diese Stelle beworben.',
         'voir_candidature' => 'Meine Bewerbung ansehen',
         'blocage' => [
+            'bientot' => 'Bewerbungen sind ab dem :date möglich.',
             'fermee' => 'Für diese Stelle sind keine Bewerbungen mehr möglich.',
             'complete' => 'Alle Plätze dieser Stelle sind vergeben.',
         ],

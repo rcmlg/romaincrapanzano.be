@@ -124,9 +124,18 @@ const accents = ['bg-ink', 'bg-jaune', 'bg-rouge'];
                     </ul>
                     <p
                         v-if="o.blocage"
-                        class="mt-4 text-sm font-semibold text-rouge"
+                        :class="[
+                            'mt-4 text-sm font-semibold',
+                            o.blocage === 'bientot'
+                                ? 'border-l-4 border-jaune pl-3'
+                                : 'text-rouge',
+                        ]"
                     >
-                        {{ t(`offre.blocage.${o.blocage}`) }}
+                        {{
+                            t(`offre.blocage.${o.blocage}`, {
+                                date: date(o.ouvre_le, true),
+                            })
+                        }}
                     </p>
                     <span
                         class="mt-auto inline-flex items-center gap-2 pt-6 text-xs font-semibold tracking-[0.12em] uppercase group-hover:underline"

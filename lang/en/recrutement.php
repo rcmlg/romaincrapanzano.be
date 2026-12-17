@@ -75,6 +75,7 @@ return [
         'deja' => 'You have already applied for this opening.',
         'voir_candidature' => 'View my application',
         'blocage' => [
+            'bientot' => 'Applications open on :date.',
             'fermee' => 'Applications are closed for this opening.',
             'complete' => 'All spots for this opening are taken.',
         ],

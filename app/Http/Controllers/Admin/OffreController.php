@@ -14,6 +14,7 @@ use App\Models\Formulaire;
 use App\Models\Offre;
 use App\Models\Projet;
 use App\Models\Test;
+use App\Support\HeureLocale;
 use App\Support\Localisation;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -52,6 +53,7 @@ class OffreController extends Controller
                 'acceptees' => $o->acceptees,
                 'places' => $o->places,
                 'ferme_le' => $o->ferme_le?->toIso8601String(),
+                'programmee_le' => $o->programmeeLe(),
                 'url' => $o->estVisible() ? Localisation::url('recrutement.offre', ['slug' => $o->slug], $o->langueAffichee('fr')) : null,
             ]);
 
@@ -150,8 +152,9 @@ class OffreController extends Controller
                 'formulaire_id' => $offre->formulaire_id,
                 'tests' => $offre->exists ? $offre->tests->pluck('id')->all() : [],
                 'places' => $offre->places,
-                'ouvre_le' => $offre->ouvre_le?->format('Y-m-d\TH:i'),
-                'ferme_le' => $offre->ferme_le?->format('Y-m-d\TH:i'),
+                'ouvre_le' => HeureLocale::pourChamp($offre->ouvre_le),
+                'ferme_le' => HeureLocale::pourChamp($offre->ferme_le),
+                'programmee_le' => $offre->programmeeLe(),
                 'score_min' => $offre->score_min,
                 'candidatures' => $offre->exists ? $offre->candidatures()->count() : 0,
                 'url' => $offre->exists && $offre->estVisible() ? Localisation::url('recrutement.offre', ['slug' => $offre->slug], $offre->langueAffichee('fr')) : null,
@@ -233,7 +236,9 @@ class OffreController extends Controller
         }
 
         $donnees = [
-            ...collect(['mode', 'statut', 'type', 'projet_id', 'teletravail', 'temps', 'heures_semaine', 'salaire_min', 'salaire_max', 'salaire_periode', 'formulaire_id', 'places', 'ouvre_le', 'ferme_le', 'score_min'])->mapWithKeys(fn ($c) => [$c => $v[$c] ?? null])->all(),
+            ...collect(['mode', 'statut', 'type', 'projet_id', 'teletravail', 'temps', 'heures_semaine', 'salaire_min', 'salaire_max', 'salaire_periode', 'formulaire_id', 'places', 'score_min'])->mapWithKeys(fn ($c) => [$c => $v[$c] ?? null])->all(),
+            'ouvre_le' => HeureLocale::lire($v['ouvre_le'] ?? null),
+            'ferme_le' => HeureLocale::lire($v['ferme_le'] ?? null),
             'slug' => Str::slug($v['slug']),
             'employeur' => filled($v['employeur'] ?? null) ? trim($v['employeur']) : null,
             'lieu' => filled($v['lieu'] ?? null) ? trim($v['lieu']) : null,

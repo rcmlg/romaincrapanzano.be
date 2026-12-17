@@ -3,6 +3,7 @@
 namespace App\Support\Recrutement;
 
 use App\Models\Offre;
+use App\Support\HeureLocale;
 use App\Support\Localisation;
 use App\Support\PresentateurProjet;
 
@@ -37,6 +38,7 @@ class PresentateurOffre
                 'max' => $offre->salaire_max,
                 'periode' => $offre->salaire_periode?->value,
             ] : null,
+            'ouvre_le' => $offre->ouvre_le?->toIso8601String(),
             'ferme_le' => $offre->ferme_le?->toIso8601String(),
             'places' => $offre->places,
             'places_restantes' => $offre->places ? max(0, $offre->places - $offre->placesPrises()) : null,
@@ -56,8 +58,7 @@ class PresentateurOffre
             'missions' => array_values(array_filter((array) $offre->tr('missions', $langue, []))),
             'profil' => array_values(array_filter((array) $offre->tr('profil', $langue, []))),
             'avantages' => array_values(array_filter((array) $offre->tr('avantages', $langue, []))),
-            'ouvre_le' => $offre->ouvre_le?->toIso8601String(),
-            'publiee_le' => ($offre->ouvre_le ?? $offre->created_at)->toIso8601String(),
+            'publiee_le' => $offre->publieeLe()->toIso8601String(),
         ];
     }
 
@@ -77,7 +78,7 @@ class PresentateurOffre
             '@type' => 'JobPosting',
             'title' => $offre->tr('titre', $langue),
             'description' => nl2br(e((string) $offre->tr('description', $langue))),
-            'datePosted' => ($offre->ouvre_le ?? $offre->created_at)->toDateString(),
+            'datePosted' => HeureLocale::locale($offre->publieeLe())->toDateString(),
             'employmentType' => $type,
             'hiringOrganization' => ['@type' => 'Organization', 'name' => $offre->recruteur()],
         ];

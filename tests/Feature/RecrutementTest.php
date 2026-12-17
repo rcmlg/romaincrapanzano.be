@@ -327,6 +327,70 @@ class RecrutementTest extends TestCase
         $this->assertSame(1, Offre::count());
     }
 
+    public function test_les_dates_d_une_offre_sont_en_heure_belge(): void
+    {
+        $this->travelTo('2026-12-17 22:17:00');
+        $admin = $this->recruteur('admin');
+        $offre = $this->offre();
+
+        $this->actingAs($admin)->put(url("admin/recrutement/offres/{$offre->id}"), [
+            'slug' => 'moderateur',
+            'mode' => 'session',
+            'statut' => 'ouverte',
+            'type' => 'benevolat',
+            'teletravail' => 'distance',
+            'temps' => 'flexible',
+            'langues' => ['fr'],
+            'contenu' => $offre->contenu,
+            'tests' => [],
+            'ouvre_le' => '2026-12-17T23:18',
+            'ferme_le' => '2027-07-01T12:00',
+        ])->assertSessionHasNoErrors();
+
+        $offre->refresh();
+        $this->assertSame('2026-12-17 22:18:00', $offre->ouvre_le->format('Y-m-d H:i:s'));
+        $this->assertSame('2027-07-01 10:00:00', $offre->ferme_le->format('Y-m-d H:i:s'));
+        $this->assertSame('bientot', $offre->blocage());
+        $this->get(url("admin/recrutement/offres/{$offre->id}/edit"))->assertInertia(fn (Assert $page) => $page
+            ->where('offre.ouvre_le', '2026-12-17T23:18')
+            ->where('offre.ferme_le', '2027-07-01T12:00')
+            ->whereNot('offre.programmee_le', null));
+
+        $this->travelTo('2026-12-17 22:19:00');
+        $this->assertNull($offre->blocage());
+        $this->assertNull($offre->programmeeLe());
+    }
+
+    public function test_une_offre_a_venir_est_visible_mais_refuse_les_candidatures(): void
+    {
+        $this->travelTo('2026-12-17 12:00:00');
+        $offre = $this->offre(['ouvre_le' => '2026-12-20 09:00:00']);
+        $url = Localisation::url('recrutement.offre', ['slug' => $offre->slug], 'fr');
+        $envoi = ['nom' => 'Alex Test', 'email' => 'alex@example.test', 'consentement' => true];
+
+        $this->get(Localisation::url('recrutement.index', [], 'fr'))->assertOk()->assertInertia(fn (Assert $page) => $page
+            ->has('offres', 1)
+            ->where('offres.0.blocage', 'bientot')
+            ->where('offres_ouvertes', 1));
+        $this->get($url)->assertOk()->assertInertia(fn (Assert $page) => $page->where('offre.blocage', 'bientot'));
+        $this->post($url, $envoi)->assertSessionHasErrors(['offre' => 'Les candidatures ouvrent le 20 décembre 2026 10:00.']);
+        $this->assertSame(0, Candidature::count());
+
+        $this->travelTo('2026-12-20 09:00:01');
+        $this->post($url, $envoi)->assertSessionHasNoErrors();
+        $this->assertSame(1, Candidature::count());
+    }
+
+    public function test_un_formulaire_ferme_a_l_heure_belge(): void
+    {
+        $formulaire = $this->formulaire(['reglages' => ['ferme_le' => '2026-12-17T23:00']]);
+
+        $this->travelTo('2026-12-17 21:59:00');
+        $this->assertNull($formulaire->blocage());
+        $this->travelTo('2026-12-17 22:01:00');
+        $this->assertSame('ferme', $formulaire->blocage());
+    }
+
     public function test_le_candidat_peut_supprimer_son_dossier(): void
     {
         $reponse = $this->postuler($this->offre(['formulaire_id' => $this->formulaire(['public' => false])->id]));

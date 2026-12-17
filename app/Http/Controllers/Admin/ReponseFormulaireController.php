@@ -6,6 +6,7 @@ use App\Enums\StatutReponse;
 use App\Http\Controllers\Controller;
 use App\Models\Formulaire;
 use App\Models\ReponseFormulaire;
+use App\Support\HeureLocale;
 use App\Support\Recrutement\SchemaFormulaire;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -109,7 +110,7 @@ class ReponseFormulaireController extends Controller
                 foreach ($reponses as $r) {
                     fputcsv($sortie, [
                         $r->id,
-                        $r->created_at->format('Y-m-d H:i'),
+                        HeureLocale::locale($r->created_at)->format('Y-m-d H:i'),
                         $r->langue,
                         $r->statut->value,
                         ...array_map(fn ($c) => self::cellule(SchemaFormulaire::afficher($c, $r->donnees[$c['id']] ?? null)), $champs),

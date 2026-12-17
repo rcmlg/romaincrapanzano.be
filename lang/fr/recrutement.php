@@ -75,6 +75,7 @@ return [
         'deja' => 'Tu as déjà postulé à cette offre.',
         'voir_candidature' => 'Voir ma candidature',
         'blocage' => [
+            'bientot' => 'Les candidatures ouvrent le :date.',
             'fermee' => 'Les candidatures sont fermées pour cette offre.',
             'complete' => 'Toutes les places de cette offre sont prises.',
         ],
